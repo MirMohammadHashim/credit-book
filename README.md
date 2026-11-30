@@ -151,6 +151,10 @@ An honest list of what this project does **not** do yet, and what I would do nex
 
 _Account ID and IP addresses are blurred._
 
+**Automated checks**
+
+![CI passing: two green runs of the GitHub Actions workflow](docs/screenshots/12-ci-passing.png)
+
 ## Author
 
 **Mir Mohammad Hashim**, building toward a junior cloud engineer role.

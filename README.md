@@ -3,6 +3,7 @@
 A digital <i>udhaar khata</i> for shopkeepers, used here to practise real cloud engineering.</p>
 
 <p align="center">
+  <a href="https://github.com/MirMohammadHashim/credit-book/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MirMohammadHashim/credit-book/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="AWS" src="https://img.shields.io/badge/AWS-VPC%20%7C%20EC2%20%7C%20RDS%20%7C%20IAM%20%7C%20CloudWatch-232F3E">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Flask" src="https://img.shields.io/badge/Flask-3.0-000000?logo=flask&logoColor=white">
@@ -41,6 +42,7 @@ A digital <i>udhaar khata</i> for shopkeepers, used here to practise real cloud 
 | Troubleshooting | Written root-cause notes for 8 real problems and 1 near miss ([log](docs/troubleshooting.md)) |
 | Application | Python REST API, JWT auth, vanilla JavaScript single-page UI |
 | Documentation | Architecture, security, cost, deployment guide, API reference |
+| CI | GitHub Actions on every push: lint, 9 API tests, Docker image build ([workflow](.github/workflows/ci.yml)) |
 
 ## Architecture
 
@@ -112,7 +114,7 @@ An honest list of what this project does **not** do yet, and what I would do nex
 | Single EC2 instance in the standing setup | Tested two servers behind an ALB as a lab ([notes](docs/load-balancer.md)); next is an Auto Scaling group |
 | Single database instance | Multi-AZ RDS and a backup review |
 | Infrastructure created by hand in the console | Rebuild as Terraform |
-| Manual deploys (`deploy.sh`) | GitHub Actions pipeline |
+| Deploys are manual (`deploy.sh`); checks run automatically on every push | Automatic deploy (CD) using GitHub OIDC and Session Manager |
 | App connects as the DB admin user | Dedicated least-privilege database user |
 | No login rate limiting | Throttling or AWS WAF |
 

@@ -38,7 +38,7 @@ A digital <i>udhaar khata</i> for shopkeepers, used here to practise real cloud 
 | Databases | RDS MySQL in a DB subnet group, schema design, parameterised queries, `DECIMAL` for money |
 | Monitoring | CloudWatch Logs with retention, CloudWatch alarm, SNS email alerts |
 | Cost management | Hourly cost estimates, stop/teardown plan, budget-driven design decisions |
-| Troubleshooting | Written root-cause notes for 7 real problems ([log](docs/troubleshooting.md)) |
+| Troubleshooting | Written root-cause notes for 8 real problems and 1 near miss ([log](docs/troubleshooting.md)) |
 | Application | Python REST API, JWT auth, vanilla JavaScript single-page UI |
 | Documentation | Architecture, security, cost, deployment guide, API reference |
 

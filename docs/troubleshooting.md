@@ -44,6 +44,17 @@ Real problems hit while building this project, in the form **symptom â†’ cause â
 - **Fix:** `git reset --hard origin/main` on the server, then redeployed.
 - **Lesson:** label terminals (Mac vs server). Confirm on GitHub that a push actually contains the files before pulling on the server.
 
+## 8. Load balancer returned `504 Gateway Timeout`
+- **Symptom:** the ALB was Active, but opening its DNS name showed a 504.
+- **Cause:** `backend-sg` only allowed HTTP from my own IP, so the ALB's requests to the servers were dropped and its health checks failed.
+- **Fix:** added an inbound HTTP rule on `backend-sg` whose source is the ALB's security group, `alb-sg`. Both targets then turned Healthy.
+- **Lesson:** a 504 from a load balancer usually means it cannot reach its targets, so check the target security group and the target health first. See [load-balancer.md](load-balancer.md).
+
+## 9. Near misses when launching the second server
+- **What I caught before launching:** the launch wizard defaulted to a **new** security group with SSH (port 22) open to `0.0.0.0/0`, and an AMI does not carry the IAM instance profile, so the clone would have had no permission to read its secrets.
+- **Fix:** selected the existing `backend-sg` and attached `ec2-backend-role` under Advanced details.
+- **Lesson:** read every line of a launch wizard, and check the "Preview code" output before clicking Launch.
+
 ## Design notes from the build
 
 - **MySQL 8 authentication:** the `cryptography` package is required by PyMySQL for the default `caching_sha2_password` plugin.

@@ -1,0 +1,12 @@
+[Unit]
+Description=Credit Book: redeploy when main has a new commit that passed CI
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ssm-user
+WorkingDirectory=/home/ssm-user/credit-book
+# flock -n skips this run if a previous deploy is still going.
+ExecStart=/usr/bin/flock -n /tmp/credit-book-deploy.lock /bin/bash /home/ssm-user/credit-book/deploy/auto-deploy.sh
+TimeoutStartSec=600

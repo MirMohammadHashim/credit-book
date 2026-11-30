@@ -1,0 +1,10 @@
+[Unit]
+Description=Check GitHub for new Credit Book commits every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+Unit=credit-book-deploy.service
+
+[Install]
+WantedBy=timers.target
